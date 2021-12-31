@@ -48,3 +48,7 @@ http://qiye1.wscso.com/xinwenzixun.html
 ![image](http://cdn.weiunity.com/site/254/news/20180126/1516935019354059686.png)
 
 可以看到，扒取下来的网页算是很规范的模板页。可以直接打开模板页进行浏览查看。
+
+
+## 使用许可
+本软件及源码仅用于技术学习、研究使用，禁止用于非法用途！
