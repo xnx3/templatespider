@@ -319,10 +319,14 @@ public class MainUI extends JFrame {
 								new PageSpider(urls[i]);
 							}
 						}
-						
+
 						Global.log("扒取完毕");
-						Global.mainUI.getBtnNewButton_Start().setText("开始提取");
-						Global.mainUI.getBtnNewButton_Start().setEnabled(true);
+						try {
+							Global.mainUI.getBtnNewButton_Start().setText("开始提取");
+							Global.mainUI.getBtnNewButton_Start().setEnabled(true);
+						}catch (Exception e) {
+							e.printStackTrace();
+						}
 						
 						try {
 							java.awt.Desktop.getDesktop().open(new File(Global.getLocalTemplatePath()));
