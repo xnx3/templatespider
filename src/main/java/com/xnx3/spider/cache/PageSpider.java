@@ -105,6 +105,7 @@ public class PageSpider {
 		if(url == null){
 			return;
 		}
+		
 		this.url = url;
 		com.xnx3.spider.Global.log("开始抓取："+url);
 		try {

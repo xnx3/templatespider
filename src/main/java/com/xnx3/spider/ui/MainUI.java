@@ -279,6 +279,14 @@ public class MainUI extends JFrame {
 					DialogUtil.showMessageDialog("请输入目标网址");
 					return;
 				}
+				//预检输入的网址是否符合规定，以及预处理
+				for (int i = 0; i < urls.length; i++) {
+					if(urls[i] != null && urls[i].length() > 6){
+						String url = urls[i];
+						urls[i] = url.trim();	//去掉前后的空格
+						
+					}
+				}
 				
 				Global.log("开始对输入网址检测...");
 				Global.logUI.setVisible(true);
