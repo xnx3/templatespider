@@ -53,6 +53,11 @@ http://qiye1.wscso.com/xinwenzixun.html
 ## 使用许可
 本软件及源码仅用于技术学习、研究使用，禁止用于非法用途！
 
+## 二次开发
+1. 下载Ecipse。不知道如何下载，可参考 https://gitee.com/leimingyun/dashboard/wikis/leimingyun/wm/preview?sort_id=3600899&doc_id=1101390
+2. eclipse中导入本git项目。 不会导入，可参考 https://gitee.com/leimingyun/dashboard/wikis/leimingyun/wm/preview?sort_id=3600882&doc_id=1101390
+3. 运行。直接在 ````com.xnx3.spider.entry.java上右键-运行，即可运行。
+
 ## 配套-网市场云建站CMS建站系统-已贡献入华为云开发团队
 [https://gitee.com/HuaweiCloudDeveloper/huaweicloud-obs-website-wangmarket-cms](https://gitee.com/HuaweiCloudDeveloper/huaweicloud-obs-website-wangmarket-cms)  
 华为云OBS与网市场云建站CMS内容管理系统的深度整合，提供一个无技术门槛、可快速搭建100%自由度的网站。可做博客、文档、企业官网、电子简历…… 结合云计算的海量、安全、高可靠、低成本等优势，使各企业都能享受华为云所带来的技术变革。[优先建议采用此方式]
