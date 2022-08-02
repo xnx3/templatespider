@@ -285,6 +285,12 @@ public class MainUI extends JFrame {
 						String url = urls[i];
 						urls[i] = url.trim();	//去掉前后的空格
 						
+						if(url.indexOf("https://") > -1 || url.indexOf("http://") > -1) {
+							//正常
+						}else {
+							DialogUtil.showMessageDialog("预检异常:<br/>目标网址不完整，请带上协议，如http://");
+							return;
+						}
 					}
 				}
 				
