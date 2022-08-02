@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cn.zvo</groupId>
+    <artifactId>templatespider</artifactId>
+    <version>2.4</version>
+    <packaging>jar</packaging>
+
+	<properties>
+	    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+	</properties>
+
+
+    <dependencies>
+	    <dependency> 
+	        <groupId>com.xnx3.util</groupId>
+			<artifactId>xnx3-util</artifactId>
+	        <version>1.8</version>  
+	        <scope>system</scope>  
+    		<systemPath>${project.basedir}/lib/xnx3-util-1.8.jar</systemPath>  
+	    </dependency>
+	    <dependency>
+			<groupId>com.xnx3.json</groupId>
+			<artifactId>json</artifactId>
+			<version>1.0</version>
+		</dependency>
+		<dependency>
+		  <groupId>org.apache.commons</groupId>
+		  <artifactId>commons-lang3</artifactId>
+		  <version>3.12.0</version>
+		</dependency>
+		<dependency>
+	       <groupId>com.xnx3</groupId>  
+	       <artifactId>xnx3</artifactId>  
+	       <version>2.4</version>  
+	       <scope>system</scope>  
+    		<systemPath>${project.basedir}/lib/xnx3-2.4.jar</systemPath>  
+		</dependency>
+		<dependency>
+		  <groupId>com.xnx3.swing</groupId>
+		  <artifactId>xnx3-swing</artifactId>
+		  <version>1.0</version>
+		</dependency>
+		<dependency> 
+	        <groupId>com.xnx3.cache</groupId>  
+	        <artifactId>xnx3-cache</artifactId>  
+	        <version>1.1.1</version>  
+	    </dependency>
+		<dependency>
+		  <groupId>commons-collections</groupId>
+		  <artifactId>commons-collections</artifactId>
+		  <version>3.2.1</version>
+		</dependency>
+		<dependency>
+		  <groupId>com.google.guava</groupId>
+		  <artifactId>guava</artifactId>
+		  <version>23.6-jre</version>
+		</dependency>
+		<dependency>
+		  <groupId>com.squareup.okhttp3</groupId>
+		  <artifactId>okhttp</artifactId>
+		  <version>3.9.1</version>
+		</dependency>
+		<dependency>
+		  <groupId>org.apache.commons</groupId>
+		  <artifactId>commons-exec</artifactId>
+		  <version>1.3</version>
+		</dependency>
+		<dependency>
+		  <groupId>com.google.code.gson</groupId>
+		  <artifactId>gson</artifactId>
+		  <version>2.8.2</version>
+		</dependency>
+		
+		 <!-- 皮肤 -->
+		<dependency>
+		  <groupId>org.java.net.substance</groupId>
+		  <artifactId>substance</artifactId>
+		  <version>5.3</version>
+		</dependency>
+		
+		<dependency>
+		  <groupId>com.hankcs</groupId>
+		  <artifactId>hanlp</artifactId>
+		  <version>portable-1.8.3</version>
+		</dependency>
+		
+		<dependency> 
+	        <groupId>com.xnx3.jl</groupId>  
+	        <artifactId>jl</artifactId>  
+	        <version>1</version>  
+	        <scope>system</scope>  
+    		<systemPath>${project.basedir}/lib/jl1.0.1.jar</systemPath>  
+	    </dependency>
+		
+		<dependency>
+		  <groupId>org.jsoup</groupId>
+		  <artifactId>jsoup</artifactId>
+		  <version>1.15.2</version>
+		</dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+            
+            
+            <!-- 打包jar文件时，配置manifest文件，加入lib包的jar依赖 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<classesDirectory>target/classes/</classesDirectory>
+					<archive>
+						<manifest>
+							<!-- 主函数的入口 -->
+							<mainClass>com.xnx3.spider.Entry</mainClass>
+							<!-- 打包时 MANIFEST.MF文件不记录的时间戳版本 -->
+							<useUniqueVersions>false</useUniqueVersions>
+							<addClasspath>true</addClasspath>
+							<classpathPrefix>lib/</classpathPrefix>
+						</manifest>
+						<manifestEntries>
+							<Class-Path>.</Class-Path>
+						</manifestEntries>
+					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy-dependencies</id>
+						<phase>package</phase>
+						<goals>
+							<goal>copy-dependencies</goal>
+						</goals>
+						<configuration>
+							<type>jar</type>
+							<includeTypes>jar</includeTypes>
+							<useUniqueVersions>false</useUniqueVersions>
+							<outputDirectory>
+								${project.build.directory}/lib
+							</outputDirectory>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			
+        </plugins>
+    </build>
+
+</project>
