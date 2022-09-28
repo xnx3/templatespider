@@ -1,10 +1,9 @@
 # 所见网站，皆可为我所用－templatespider
-看好哪个网站，指定好URL，自动扒下来做成 html模版。并且所下载的css、js、图片、html文件会自动分好类保存到特定文件夹！
+看好哪个网站，指定好URL，自动扒下来做成 html模版。并且所下载的css、js、图片、html文件会自动分好类保存到特定文件夹！  
 然后使用 模版计算工具，自动将 html模版计算合成为 [网市场云建站系统](https://gitee.com/mail_osc/wangmarket) 可用的模版。
 <br/> 
 项目最初目的为 [网市场云建站系统（CMS建站系统）](https://gitee.com/mail_osc/wangmarket) 因模版量少而做。用了之前写的 [xnx3](https://gitee.com/mail_osc/xnx3) ，以及 Jsoup 。
-<br/>
-<br/>
+  
 ## 软件下载
 支持Windows、Mac、Linux等系统。下载后解压，即可一键运行！<br/>
 [下载网址 www.templatespider.zvo.cn](http://www.templatespider.zvo.cn/#rjxz)
@@ -50,9 +49,6 @@ http://qiye1.wscso.com/xinwenzixun.html
 可以看到，扒取下来的网页算是很规范的模板页。可以直接打开模板页进行浏览查看。
 
 
-## 使用许可
-本软件及源码仅用于技术学习、研究使用，禁止用于非法用途！
-
 ## 二次开发
 1. 下载Ecipse。不知道如何下载，可参考 https://gitee.com/leimingyun/dashboard/wikis/leimingyun/wm/preview?sort_id=3600899&doc_id=1101390
 2. eclipse中导入本git项目。 不会导入，可参考 https://gitee.com/leimingyun/dashboard/wikis/leimingyun/wm/preview?sort_id=3600882&doc_id=1101390
@@ -61,3 +57,12 @@ http://qiye1.wscso.com/xinwenzixun.html
 ## 配套-网市场云建站CMS建站系统-已贡献入华为云开发团队
 [https://gitee.com/HuaweiCloudDeveloper/huaweicloud-obs-website-wangmarket-cms](https://gitee.com/HuaweiCloudDeveloper/huaweicloud-obs-website-wangmarket-cms)  
 华为云OBS与网市场云建站CMS内容管理系统的深度整合，提供一个无技术门槛、可快速搭建100%自由度的网站。可做博客、文档、企业官网、电子简历…… 结合云计算的海量、安全、高可靠、低成本等优势，使各企业都能享受华为云所带来的技术变革。[优先建议采用此方式]
+
+## 关于及交流
+作者：管雷鸣  
+微信：xnx3com
+使用有问题可加作者微信并备注：扒网站工具进群， 我看到后便通过同时将你拉入微信交流群  
+
+
+## 使用许可
+本软件及源码仅用于技术学习、研究使用，禁止用于非法用途！
