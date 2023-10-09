@@ -177,7 +177,11 @@ public class PageSpider {
 				//判断是否缓存过
 				if(Cache.cacheMap.get(res.getNetUrl()) == null){
 					//未缓存过，那就进行缓存
-					String cssText = com.xnx3.util.HttpUtil.getContent(res.getNetUrl());
+					BaseVO cssVO = com.xnx3.util.HttpUtil.getContent(res.getNetUrl());
+					String cssText = null;
+					if(cssVO.getResult() - BaseVO.FAILURE == 0) {
+						Global.log("css文件下载失败，css url: "+res.getNetUrl()+" 异常："+cssVO.getInfo());
+					}
 					if(cssText != null){
 						Cache.cacheMap.put(res.getNetUrl(), res);
 						cssText = replaceCss(cssText, StringUtil.getPathByUrl(res.getNetUrl()), "../images/");

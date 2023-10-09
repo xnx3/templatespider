@@ -11,7 +11,7 @@ import net.sf.json.JSONObject;
 
 import com.xnx3.BaseVO;
 import com.xnx3.DateUtil;
-import com.xnx3.file.FileUtil;
+import com.xnx3.FileUtil;
 import com.xnx3.spider.Global;
 import com.xnx3.spider.vo.ResourceVO;
 
@@ -87,7 +87,7 @@ public class Cache {
 		}
 		
 		try {
-			FileUtil.downFiles(resource.getNetUrl(), resource.getLocalUrl());
+			FileUtil.downFile(resource.getNetUrl(), resource.getLocalUrl());
 		}catch(java.io.FileNotFoundException notFind){
 			Global.log("404 File Not Found !  "+resource.getNetUrl());
 		}catch(java.lang.NullPointerException nullE){
@@ -100,6 +100,6 @@ public class Cache {
 	
 	public static void main(String[] args) throws IOException {
 		//https://subject.autohome.com.cn/dealer/2021/3/gacmotor_sd/
-		FileUtil.downFiles("http://", "/images/1.html");
+		FileUtil.downFile("http://", "/images/1.html");
 	}
 }

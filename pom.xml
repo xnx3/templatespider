@@ -6,22 +6,34 @@
 
     <groupId>cn.zvo</groupId>
     <artifactId>templatespider</artifactId>
-    <version>2.4</version>
+    <version>3.0</version>
     <packaging>jar</packaging>
 
 	<properties>
-	    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<!-- 编译时的编码 -->
+		<maven.compiler.encoding>UTF-8</maven.compiler.encoding>
+		<java.version>1.8</java.version>
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+		<selenium.version>4.7.2</selenium.version>
 	</properties>
 
 
     <dependencies>
+    
+    	<!-- http/https请求工具 https://github.com/xnx3/http.java -->
+    	<dependency>
+		    <groupId>cn.zvo.http</groupId>
+		    <artifactId>http</artifactId>
+		    <version>1.2</version>
+		</dependency>
+    
 	    <dependency> 
 	        <groupId>com.xnx3.util</groupId>
 			<artifactId>xnx3-util</artifactId>
-	        <version>1.8</version>  
-	        <scope>system</scope>  
-    		<systemPath>${project.basedir}/lib/xnx3-util-1.8.jar</systemPath>  
+	        <version>1.16</version>  
 	    </dependency>
 	    <dependency>
 			<groupId>com.xnx3.json</groupId>
@@ -36,9 +48,7 @@
 		<dependency>
 	       <groupId>com.xnx3</groupId>  
 	       <artifactId>xnx3</artifactId>  
-	       <version>2.4</version>  
-	       <scope>system</scope>  
-    		<systemPath>${project.basedir}/lib/xnx3-2.4.jar</systemPath>  
+	       <version>2.8</version>  
 		</dependency>
 		<dependency>
 		  <groupId>com.xnx3.swing</groupId>
@@ -102,6 +112,18 @@
 		  <artifactId>jsoup</artifactId>
 		  <version>1.15.3</version>
 		</dependency>
+		
+		<dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.12.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>31.0.1-jre</version>
+        </dependency>
+        
     </dependencies>
 
     <build>
