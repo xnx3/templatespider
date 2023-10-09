@@ -168,7 +168,7 @@ public class PageSpider {
 		for (int i = 0; i < cssEles.size(); i++) {
 			Element ele = cssEles.get(i);
 			String rel = ele.attr("rel");
-			System.out.println("rel:"+rel);
+			//System.out.println("rel:"+rel);
 			if(!"stylesheet".equalsIgnoreCase(rel)) {
 				continue;
 			}
