@@ -150,7 +150,7 @@ public class PageSpider {
 			htmlName = htmlName.replaceAll("/", "");
 			
 			FileUtil.write(com.xnx3.spider.Global.getLocalTemplatePath()+htmlName, html, encode);
-		} catch (IOException e) {
+		} catch (Exception e) {
 			com.xnx3.spider.Global.log(e.getMessage()+" -- "+url);
 			e.printStackTrace();
 		}
@@ -167,6 +167,11 @@ public class PageSpider {
 		Elements cssEles = doc.getElementsByTag("link");
 		for (int i = 0; i < cssEles.size(); i++) {
 			Element ele = cssEles.get(i);
+			String rel = ele.attr("rel");
+			System.out.println("rel:"+rel);
+			if(!"stylesheet".equalsIgnoreCase(rel)) {
+				continue;
+			}
 			String url = ele.attr("abs:href");
 			if(url.length() > 3){
 				//找到地址了，将其下载
@@ -295,7 +300,12 @@ public class PageSpider {
 					ResourceVO vo = Cache.addCache(res);
 					if(vo.getResult() - BaseVO.SUCCESS == 0){
 						//将其进行替换为相对路径
-						cssText = StringUtil.replaceAll(cssText, src, CACHE_STRING+cacheFilePath+vo.getResource().getLocalFile());
+						try {
+							cssText = StringUtil.replaceAll(cssText, src, CACHE_STRING+cacheFilePath+vo.getResource().getLocalFile());
+						} catch (Exception e) {
+							e.printStackTrace();
+							Global.log("css 文件更改异常："+e.getMessage()+", css url:"+thisUrl);
+						}
 					}
 				}
 			}
