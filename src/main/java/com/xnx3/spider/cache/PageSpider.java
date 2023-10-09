@@ -186,6 +186,8 @@ public class PageSpider {
 					String cssText = null;
 					if(cssVO.getResult() - BaseVO.FAILURE == 0) {
 						Global.log("css文件下载失败，css url: "+res.getNetUrl()+" 异常："+cssVO.getInfo());
+					}else {
+						cssText	= cssVO.getInfo();
 					}
 					if(cssText != null){
 						Cache.cacheMap.put(res.getNetUrl(), res);
