@@ -3,11 +3,17 @@ package com.xnx3.spider.util;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
+
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.chromium.ChromiumDriver;
+import org.openqa.selenium.devtools.DevTools;
+import org.openqa.selenium.devtools.v114.fetch.Fetch;
+import org.openqa.selenium.devtools.v114.network.Network;
 import com.xnx3.BaseVO;
 import com.xnx3.DateUtil;
 import com.xnx3.FileUtil;
@@ -16,6 +22,7 @@ import com.xnx3.MD5Util;
 import com.xnx3.StringUtil;
 import com.xnx3.SystemUtil;
 import com.xnx3.UrlUtil;
+import com.xnx3.spider.vo.ResponseVO;
 
 import cn.zvo.http.Http;
 import cn.zvo.http.Response;
@@ -41,8 +48,8 @@ public class ChromeUtil {
 	public static void main(String[] args) throws InterruptedException, IOException {
 		
 		ChromeUtil chrome = new ChromeUtil();
-		BaseVO vo = chrome.execute("http://www.zvo.cn/");
-		System.out.println(vo.getInfo());
+		ResponseVO vo = chrome.execute("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap");
+		System.out.println(vo.getMimeType());
 		
 	}
 	
@@ -51,13 +58,13 @@ public class ChromeUtil {
 	 * @param targetUrl 要打开的目标页面的url，要访问，也就是要翻译的目标页面的url，绝对地址
 	 */
 	//synchronized
-	public BaseVO execute(String targetUrl) {
-		BaseVO vo = null;
+	public ResponseVO execute(String targetUrl) {
+		ResponseVO vo = null;
 		try {
 			vo = executeneibu(targetUrl);
 		} catch (Exception e) {
 			e.printStackTrace();
-			vo = new BaseVO();
+			vo = new ResponseVO();
 			vo.setBaseVO(BaseVO.FAILURE, e.getMessage());
 		}
 		
@@ -76,15 +83,41 @@ public class ChromeUtil {
 	 * @throws InterruptedException
 	 */
 	//synchronized
-	public BaseVO executeneibu(String targetUrl) {
-		BaseVO vo = new BaseVO();
+	public ResponseVO executeneibu(String targetUrl) {
+		ResponseVO vo = new ResponseVO();
 		String html = "";
 		
 		driver = createDriver();
+		
+		
+		DevTools devTools = ((ChromiumDriver) driver).getDevTools();
+		devTools.createSession();
+	    devTools.send(org.openqa.selenium.devtools.v114.network.Network.enable(Optional.empty(), Optional.empty(), Optional.empty()));
+	    
+	    devTools.addListener(Network.requestWillBeSent(), entry -> {
+	                System.out.println("Request (id) URL      : (" + entry.getRequestId() + ") " 
+	                        + entry.getRequest().getUrl()
+	                        + " (" + entry.getRequest().getMethod() + ")");
+	            });
+	    
+	    devTools.addListener(Network.responseReceived(), entry -> {
+	                System.out.println("Response (Req id) URL : (" + entry.getRequestId() + ") " 
+	                        + entry.getResponse().getUrl()
+	                        + " (" + entry.getResponse().getStatus() + ")");
+	                if(targetUrl.equalsIgnoreCase(entry.getResponse().getUrl())) {
+	                	//是当前的
+	                	vo.setMimeType(entry.getResponse().getMimeType());
+	                }
+	                System.out.println("----------------");
+	                System.out.println(entry.getResponse().getUrl());
+	                System.out.println(entry.getResponse().getMimeType());
+	            }); 
+		
+		
 		driver.get(targetUrl);
 		html = driver.getPageSource(); //获取源代码
-		
 		vo.setInfo(html);
+		
 		return vo;
 	}
 	

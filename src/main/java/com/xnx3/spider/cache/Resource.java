@@ -3,9 +3,12 @@ package com.xnx3.spider.cache;
 import com.xnx3.G;
 import com.xnx3.Lang;
 import com.xnx3.Log;
+import com.xnx3.SystemUtil;
 import com.xnx3.UrlUtil;
 import com.xnx3.file.FileUtil;
 import com.xnx3.spider.Global;
+import com.xnx3.spider.util.ChromeUtil;
+import com.xnx3.spider.vo.ResponseVO;
 import com.xnx3.util.StringUtil;
 
 /**
@@ -162,8 +165,26 @@ public class Resource {
 			System.out.println("未发现什么类型。type:"+type+",--"+originalUrl);
 			this.localUrl = Global.getLocalTemplatePath();
 			this.localRelativePath = "/";
-		}else{
-			switch (type) {
+			
+			if(SystemUtil.isWindowsOS()) {
+				ChromeUtil chrome = new ChromeUtil();
+				ResponseVO vo = chrome.execute(this.netUrl);
+				System.out.println(vo.getMimeType());
+				Global.log(this.netUrl+" - 未发现后缀名，继续通过其响应判断其文件类型："+vo.getMimeType());
+				if(vo.getMimeType().indexOf("css") > -1) {
+					type = "css";
+				}else if(vo.getMimeType().indexOf("javascript") > -1) {
+					type = "js";
+				}else if(vo.getMimeType().indexOf("json") > -1) {
+					type = "json";
+				}
+				
+			}
+			
+			
+		}
+		
+		switch (type) {
 			case "image":
 				this.localUrl = Global.getLocalTemplatePath()+"images/";
 				this.localRelativePath = "images/";
@@ -180,11 +201,14 @@ public class Resource {
 				this.localUrl = Global.getLocalTemplatePath();
 				this.localRelativePath = "/";
 				break;
+			case "json":
+				this.localUrl = Global.getLocalTemplatePath()+"json/";
+				this.localRelativePath = "json/";
+				break;
 			default:
 				this.localUrl = Global.getLocalTemplatePath();
 				this.localRelativePath = "/";
 				break;
-			}
 		}
 
 		

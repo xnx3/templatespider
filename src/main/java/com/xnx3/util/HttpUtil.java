@@ -48,7 +48,7 @@ public class HttpUtil {
 //		}
 		
 		//暂时不启用这个
-		if(SystemUtil.isWindowsOS() && false) {
+		if(SystemUtil.isWindowsOS() && true) {
 			//windows ，则使用chrome
 			ChromeUtil chrome = new ChromeUtil();
 			vo = chrome.execute(url);

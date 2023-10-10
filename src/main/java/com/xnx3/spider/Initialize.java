@@ -16,6 +16,7 @@ public class Initialize {
 		createCacheFileByPath(path+"images/");
 		createCacheFileByPath(path+"js/");
 		createCacheFileByPath(path+"css/");
+		createCacheFileByPath(path+"json/");
 	}
 	public static void createCacheFileByPath(String path){
 		File file = new File(path);
