@@ -135,10 +135,10 @@ public class ChromeUtil {
 		        String body = response.getBody();
 		        String[] v = {targetUrl,body};
 		    	Global.networkRequestUrlMap.put(url,v);
-		    	Log.info( " ----- "  + url+",  size:"+body.length());
+		    	//Log.info( " ----- "  + url+",  size:"+body.length());
 	    	}catch (Exception e) {
-				Global.log(e.getMessage()+", url:  "+url);
-				//e.printStackTrace();
+				//Global.log(e.getMessage()+", url:  "+url);
+				e.printStackTrace();
 	    	}
 //	    	System.out.println(body);
 	     }); 
