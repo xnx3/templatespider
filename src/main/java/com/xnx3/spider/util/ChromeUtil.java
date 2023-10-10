@@ -22,6 +22,10 @@ import com.xnx3.MD5Util;
 import com.xnx3.StringUtil;
 import com.xnx3.SystemUtil;
 import com.xnx3.UrlUtil;
+import com.xnx3.spider.Global;
+import com.xnx3.spider.cache.Cache;
+import com.xnx3.spider.cache.Resource;
+import com.xnx3.spider.vo.ResourceVO;
 import com.xnx3.spider.vo.ResponseVO;
 
 import cn.zvo.http.Http;
@@ -68,6 +72,12 @@ public class ChromeUtil {
 			vo.setBaseVO(BaseVO.FAILURE, e.getMessage());
 		}
 		
+		try {
+			Thread.sleep(200);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		
 		close();
 		quit();
 		
@@ -93,25 +103,45 @@ public class ChromeUtil {
 		DevTools devTools = ((ChromiumDriver) driver).getDevTools();
 		devTools.createSession();
 	    devTools.send(org.openqa.selenium.devtools.v114.network.Network.enable(Optional.empty(), Optional.empty(), Optional.empty()));
-	    
-	    devTools.addListener(Network.requestWillBeSent(), entry -> {
-	                System.out.println("Request (id) URL      : (" + entry.getRequestId() + ") " 
-	                        + entry.getRequest().getUrl()
-	                        + " (" + entry.getRequest().getMethod() + ")");
-	            });
+//	    
+//	    devTools.addListener(Network.requestWillBeSent(), entry -> {
+//	    	Global.networkRequestUrlMap.put(url, entry.getRequest().getMethod());
+//	                System.out.println( " ----- " 
+//	                        + entry.getRequest().getUrl());
+//	                String url = entry.getRequest().getUrl();
+//	                Resource res = new Resource(url, targetUrl, "");
+//					if(res.getNetUrl() != null){
+//						ResourceVO resourceVO = Cache.addCache(res);
+//						if(vo.getResult() - BaseVO.SUCCESS == 0){
+//							System.out.println(" - ok---"+resourceVO.getResource().getLocalUrl());
+//						}
+//					}
+//	                
+//	            });
 	    
 	    devTools.addListener(Network.responseReceived(), entry -> {
-	                System.out.println("Response (Req id) URL : (" + entry.getRequestId() + ") " 
-	                        + entry.getResponse().getUrl()
-	                        + " (" + entry.getResponse().getStatus() + ")");
-	                if(targetUrl.equalsIgnoreCase(entry.getResponse().getUrl())) {
-	                	//是当前的
-	                	vo.setMimeType(entry.getResponse().getMimeType());
-	                }
-	                System.out.println("----------------");
-	                System.out.println(entry.getResponse().getUrl());
-	                System.out.println(entry.getResponse().getMimeType());
-	            }); 
+//	                System.out.println("Response (Req id) URL : (" + entry.getRequestId() + ") " 
+//	                        + entry.getResponse().getUrl()
+//	                        + " (" + entry.getResponse().getStatus() + ")");
+	    	String url = entry.getResponse().getUrl();        
+	    	if(targetUrl.equalsIgnoreCase(entry.getResponse().getUrl())) {
+            	//是当前的
+            	vo.setMimeType(entry.getResponse().getMimeType());
+            }
+	    	
+	    	
+	    	try {
+	    		Network.GetResponseBodyResponse response = devTools.send(Network.getResponseBody(entry.getRequestId()));
+		        String body = response.getBody();
+		        String[] v = {targetUrl,body};
+		    	Global.networkRequestUrlMap.put(url,v);
+		    	Log.info( " ----- "  + url+",  size:"+body.length());
+	    	}catch (Exception e) {
+				Global.log(e.getMessage()+", url:  "+url);
+				//e.printStackTrace();
+	    	}
+//	    	System.out.println(body);
+	     }); 
 		
 		
 		driver.get(targetUrl);
@@ -174,11 +204,12 @@ public class ChromeUtil {
 //			options.addArguments("blink-settings=imagesEnabled=false");
 //			options.addArguments("--headless"); //无界面运行 ,开启这个后js会被执行----------
 		}
+		
 		options.addArguments("--headless"); //无界面运行 ,开启这个后js会被执行----------
 //		options.addArguments("--disable-web-security");
 //		options.addArguments("--allow-running-insecure-content");
 		Log.info(JSONObject.fromObject(options).toString());
-		options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+		//options.setPageLoadStrategy(PageLoadStrategy.EAGER);
 		Log.info("webdriver.chrome.driver:"+System.getProperty("webdriver.chrome.driver"));
 		driver = new ChromeDriver(options);
 		Log.info("create driver : "+driver.toString());

@@ -171,17 +171,23 @@ public class Resource {
 				ResponseVO vo = chrome.execute(this.netUrl);
 				System.out.println(vo.getMimeType());
 				Global.log(this.netUrl+" - 未发现后缀名，继续通过其响应判断其文件类型："+vo.getMimeType());
-				if(vo.getMimeType().indexOf("css") > -1) {
-					type = "css";
-				}else if(vo.getMimeType().indexOf("javascript") > -1) {
-					type = "js";
-				}else if(vo.getMimeType().indexOf("json") > -1) {
-					type = "json";
+				if(vo.getMimeType() != null) {
+					if(vo.getMimeType().indexOf("css") > -1) {
+						type = "css";
+					}else if(vo.getMimeType().indexOf("javascript") > -1) {
+						type = "js";
+					}else if(vo.getMimeType().indexOf("json") > -1) {
+						type = "json";
+					}
 				}
 				
 			}
 			
 			
+		}
+		
+		if(type == null) {
+			type = "else";
 		}
 		
 		switch (type) {

@@ -1,6 +1,8 @@
 package com.xnx3.spider;
 
 import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.xnx3.StringUtil;
 import com.xnx3.SystemUtil;
@@ -13,8 +15,20 @@ import com.xnx3.swing.LogFrame;
  */
 public class Global {
 	public static MainUI mainUI;
+	
+	/**
+	 * v3.0 增加
+	 * 用于windows系统的chrome进行网络拦截，所有的请求都会存入这里
+	 * key： 请求的url，绝对路径
+	 * value: 
+	 * 		[0] 来源页面，是通过那个页面加载的这个key
+	 * 		[1] url的内容
+	 */
+	public static Map<String, String[]> networkRequestUrlMap;
+	
 	static{
 		mainUI = new MainUI();
+		networkRequestUrlMap = new HashMap<String, String[]>();
 	}
 	
 	/**

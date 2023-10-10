@@ -17,10 +17,12 @@ import javax.swing.JTextArea;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 
+import com.xnx3.Log;
 import com.xnx3.SystemUtil;
 import com.xnx3.UrlUtil;
 import com.xnx3.spider.Global;
 import com.xnx3.spider.Initialize;
+import com.xnx3.spider.cache.Cache;
 import com.xnx3.spider.cache.PageSpider;
 import com.xnx3.swing.DialogUtil;
 import com.xnx3.util.StringUtil;
@@ -34,6 +36,7 @@ import java.awt.event.MouseEvent;
 import java.awt.Cursor;
 import java.io.File;
 import java.io.IOException;
+import java.util.Map;
 import java.awt.Toolkit;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
@@ -319,7 +322,25 @@ public class MainUI extends JFrame {
 								new PageSpider(urls[i]);
 							}
 						}
+						
+						Global.log("分析数据包...");
 
+						//chrome 的 network捕获的
+						Log.log("Global.networkRequestUrlMap size:"+Global.networkRequestUrlMap.size());
+						try {
+							for (Map.Entry<String, String[]> entry : Global.networkRequestUrlMap.entrySet()) {
+					            String url = entry.getKey();
+					            String[] value = entry.getValue();
+					            
+					            String targetUrl = value[0];
+					            String body = value[1];
+					            System.out.println(">> "+url+" -- "+body.length());
+					            Cache.save(url, targetUrl, body);
+							}
+						} catch (Exception e) {
+							e.printStackTrace();
+						}
+						
 						Global.log("扒取完毕");
 						try {
 							Global.mainUI.getBtnNewButton_Start().setText("开始提取");

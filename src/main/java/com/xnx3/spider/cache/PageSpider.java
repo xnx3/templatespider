@@ -12,6 +12,7 @@ import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import com.xnx3.BaseVO;
 import com.xnx3.Lang;
+import com.xnx3.Log;
 import com.xnx3.UrlUtil;
 import com.xnx3.file.FileUtil;
 import com.xnx3.spider.Global;
@@ -149,13 +150,28 @@ public class PageSpider {
 			htmlName = beforeName+ (dynamicParam.length() > 0 ? "__"+dynamicParam:"") +".html";
 			htmlName = htmlName.replaceAll("/", "");
 			
+			Global.log("创建 html 文件： "+com.xnx3.spider.Global.getLocalTemplatePath()+htmlName+" , 大小:"+html.length()+"B");
 			FileUtil.write(com.xnx3.spider.Global.getLocalTemplatePath()+htmlName, html, encode);
 		} catch (Exception e) {
 			com.xnx3.spider.Global.log(e.getMessage()+" -- "+url);
 			e.printStackTrace();
 		}
 		
-		
+		//chrome 的 network捕获的
+		Log.log("Global.networkRequestUrlMap size:"+Global.networkRequestUrlMap.size());
+		try {
+			for (Map.Entry<String, String[]> entry : Global.networkRequestUrlMap.entrySet()) {
+	            String key = entry.getKey();
+	            String[] value = entry.getValue();
+	            
+	            String targetUrl = value[0];
+	            String body = value[1];
+	            System.out.println(">> "+targetUrl+" -- "+body.length());
+	            Cache.save(url, targetUrl, body);
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	/**
@@ -191,7 +207,7 @@ public class PageSpider {
 					}
 					if(cssText != null){
 						Cache.cacheMap.put(res.getNetUrl(), res);
-						cssText = replaceCss(cssText, StringUtil.getPathByUrl(res.getNetUrl()), "../images/");
+						cssText = replaceCss(cssText, StringUtil.getPathByUrl(res.getNetUrl()), res.getLocalRelativePath().equals("/")? "../":"../"+res.getLocalRelativePath());
 						try {
 							FileUtil.write(res.getLocalUrl(), cssText, PageSpider.encode);
 						} catch (IOException e) {
@@ -261,6 +277,7 @@ public class PageSpider {
 		}
 		
 		//替换网页本身内写的css相关引用
+		
 		String html = replaceCss(doc.toString(), doc.baseUri(), "images/");
 		
 //		String html = rq.htmlFilter(doc.toString(), "src=\"(.*?)\"");
@@ -293,6 +310,10 @@ public class PageSpider {
 				}
 				
 				String srcUrl = StringUtil.hierarchyReplace(uriPath, src);
+				if(srcUrl == null) {
+					Global.log("css文件替换异常， srcUrl is null! path:"+uriPath+" , originalUrl:"+src);
+					continue;
+				}
 				if(srcUrl.indexOf(CACHE_STRING) == -1){
 					//如果没有缓存过，那才进行缓存
 					Resource res = new Resource(srcUrl, thisUrl, "");

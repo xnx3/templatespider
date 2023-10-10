@@ -77,6 +77,34 @@ public class Cache {
 	}
 	
 	/**
+	 * 保存本地文件，服务于 chrome 的network 获取到的网络加载
+	 * @param url 文件的url，绝对路径
+	 * @param referrerUrl 来源，这个文件是通过哪个网址加载的
+	 * @param body 文件的内容
+	 */
+	public static void save(String url, String referrerUrl, String body) {
+		//找cacheMap中是否缓存了,也就是是否下载了
+		Resource cacheResource = cacheMap.get(url);
+		if(cacheResource != null){
+			//已经有了，下载了，忽略
+			return;
+		}
+		
+		//还没有，那么下载保存
+		Resource resource = new Resource(url, referrerUrl, null);
+		//写出文件
+		FileUtil.write(resource.getLocalUrl(), body);
+		Global.log("捕获网络请求 "+url+", 已下载到 "+resource.getLocalFile());
+		
+		//将绝对路径其加入缓存
+		cacheMap.put(resource.getNetUrl(), resource);
+		//将其原始引用路径加入缓存
+		cacheMap.put(resource.getOriginalUrl(), resource);
+		
+//		vo.setResource(resource);
+	}
+	
+	/**
 	 * 将 {@link #cacheMap} 缓存到本地磁盘，文件下载
 	 */
 	public static synchronized void downFile(Resource resource){
