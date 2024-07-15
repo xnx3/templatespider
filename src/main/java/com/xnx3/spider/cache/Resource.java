@@ -1,5 +1,8 @@
 package com.xnx3.spider.cache;
 
+import java.io.IOException;
+
+import com.xnx3.BaseVO;
 import com.xnx3.G;
 import com.xnx3.Lang;
 import com.xnx3.Log;
@@ -8,6 +11,7 @@ import com.xnx3.UrlUtil;
 import com.xnx3.file.FileUtil;
 import com.xnx3.spider.Global;
 import com.xnx3.spider.util.ChromeUtil;
+import com.xnx3.spider.util.HttpUtil;
 import com.xnx3.spider.vo.ResponseVO;
 import com.xnx3.util.StringUtil;
 
@@ -141,7 +145,7 @@ public class Resource {
 		}
 		if(type == null){
 			//判断是否是css后缀
-			String[] csss = {"css","woff2","woff","eot","ttf","otf"};
+			String[] csss = {"css","woff2","woff","eot","ttf","otf","scss"};
 			for (int i = 0; i < csss.length; i++) {
 				if(suffix.equalsIgnoreCase(csss[i])){
 					type = "css";
@@ -166,10 +170,20 @@ public class Resource {
 			this.localUrl = Global.getLocalTemplatePath();
 			this.localRelativePath = "/";
 			
-			if(SystemUtil.isWindowsOS()) {
-				ChromeUtil chrome = new ChromeUtil();
-				ResponseVO vo = chrome.execute(this.netUrl);
-				System.out.println(vo.getMimeType());
+//			if(SystemUtil.isWindowsOS()) {
+//				ChromeUtil chrome = new ChromeUtil();
+//				ResponseVO vo = chrome.execute(this.netUrl);
+//				System.out.println(vo.getMimeType());
+				ResponseVO vo;
+				try {
+					vo = HttpUtil.getContentByUrl(this.netUrl, null, Global.mainUI.getDownResourceChromiumCheckBox().isSelected());
+				} catch (IOException e) {
+					Global.log(this.netUrl+" - 获取异常："+e.getMessage());
+					e.printStackTrace();
+					return;
+				}
+				System.out.println("resource - > mimetype: "+vo.getMimeType());
+				
 				Global.log(this.netUrl+" - 未发现后缀名，继续通过其响应判断其文件类型："+vo.getMimeType());
 				if(vo.getMimeType() != null) {
 					if(vo.getMimeType().indexOf("css") > -1) {
@@ -181,7 +195,7 @@ public class Resource {
 					}
 				}
 				
-			}
+//			}
 			
 			
 		}
