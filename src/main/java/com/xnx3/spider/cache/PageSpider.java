@@ -17,8 +17,13 @@ import com.xnx3.UrlUtil;
 import com.xnx3.file.FileUtil;
 import com.xnx3.spider.Global;
 import com.xnx3.spider.bean.RequestParamBean;
+import com.xnx3.spider.util.HttpUtil;
 import com.xnx3.spider.vo.ResourceVO;
+import com.xnx3.spider.vo.ResponseVO;
 import com.xnx3.util.StringUtil;
+
+import cn.zvo.http.Http;
+import cn.zvo.http.Response;
 
 /**
  * 爬取抓取某个指定的页面
@@ -120,7 +125,21 @@ public class PageSpider {
 				headersMap.put("User-Agent", requestParamBean.getUserAgent());
 			}
 			
-			doc = Jsoup.connect(this.url).headers(headersMap).get();
+//			Http http = new Http();
+//			Response res = http.get(this.url, null, headersMap);
+//			if(res.getCode() != 200) {
+//				com.xnx3.spider.Global.log("获取页面源代码失败，http code:"+res.getCode()+", content:" +res.getContent());
+//				return;
+//			}
+//			
+			ResponseVO vo = HttpUtil.getContentByUrl(this.url, headersMap, Global.mainUI.getHtmlChromiumCheckBox().isSelected());
+			if(vo.getResult() - BaseVO.FAILURE == 0) {
+				com.xnx3.spider.Global.log("获取页面源代码失败 :" +vo.getInfo());
+				return;
+			}
+			
+			String baseuri = UrlUtil.getPath(this.url);
+			doc = Jsoup.parse(vo.getInfo(), baseuri);
 			String en = getCharset(doc);
 			if(en != null && en.equalsIgnoreCase("UTF-8")){
 				encode = "UTF-8";
@@ -198,7 +217,14 @@ public class PageSpider {
 				//判断是否缓存过
 				if(Cache.cacheMap.get(res.getNetUrl()) == null){
 					//未缓存过，那就进行缓存
-					BaseVO cssVO = com.xnx3.util.HttpUtil.getContent(res.getNetUrl());
+					BaseVO cssVO;
+					try {
+						cssVO = HttpUtil.getContentByUrl(res.getNetUrl(), null, Global.mainUI.getDownResourceChromiumCheckBox().isSelected());
+					} catch (IOException e1) {
+						e1.printStackTrace();
+						Global.log("css文件下载失败，css url: "+res.getNetUrl()+" 异常："+e1.getMessage());
+						continue;
+					}
 					String cssText = null;
 					if(cssVO.getResult() - BaseVO.FAILURE == 0) {
 						Global.log("css文件下载失败，css url: "+res.getNetUrl()+" 异常："+cssVO.getInfo());
@@ -308,6 +334,9 @@ public class PageSpider {
 					//是 data:image/svg+xml; 这种的，那么就不用下载了
 					continue;
 				}
+				
+				Log.info("thisUrl: "+thisUrl);
+				Log.info("uriPath: "+uriPath);
 				
 				String srcUrl = StringUtil.hierarchyReplace(uriPath, src);
 				if(srcUrl == null) {

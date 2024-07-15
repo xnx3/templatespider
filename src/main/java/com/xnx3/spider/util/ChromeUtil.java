@@ -42,8 +42,8 @@ public class ChromeUtil {
 	static String chromeDriverPath;
 	
 	static {
-		chromePath = "G:\\git\\translate\\translate.api\\source\\bin\\chrome\\chrome.exe";
-		chromeDriverPath="G:\\git\\translate\\translate.api\\source\\bin\\chrome\\chromedriver.exe";
+		chromePath = "G:\\git\\chromeTool\\bin\\chrome\\chrome.exe";
+		chromeDriverPath="G:\\\\git\\\\chromeTool\\\\bin\\\\chrome\\chromedriver.exe";
 		Log.info("chrome.path:"+chromePath);
 		Log.info("chrome.driver.path:"+chromeDriverPath);
 		
@@ -145,8 +145,23 @@ public class ChromeUtil {
 		
 		
 		driver.get(targetUrl);
+		
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
 		html = driver.getPageSource(); //获取源代码
 		vo.setInfo(html);
+		
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 		return vo;
 	}
@@ -177,7 +192,7 @@ public class ChromeUtil {
 		ChromeOptions options = new ChromeOptions(); // 设置chrome的一些属性
 //		options.setPageLoadStrategy(PageLoadStrategy.NONE);
 		options.addArguments("--disable-gpu"); //谷歌文档提到需要加上这个属性来规避bug
-		
+		options.addArguments("--ignore-certificate-errors");
 		//options.addArguments("--disable-javascript"); //禁用javascript
 		options.addArguments("--remote-allow-origins=*");//解决 403 出错问题
 		Map<String, Object> prefs = new HashMap<String, Object>();

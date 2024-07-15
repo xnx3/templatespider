@@ -44,6 +44,9 @@ import javax.swing.SwingConstants;
 import javax.swing.border.TitledBorder;
 import javax.swing.JTextField;
 import java.awt.FlowLayout;
+import javax.swing.JCheckBox;
+import javax.swing.border.EtchedBorder;
+import java.awt.Color;
 
 public class MainUI extends JFrame {
 
@@ -57,6 +60,8 @@ public class MainUI extends JFrame {
 	private JTextArea textArea_cooikes;
 	private JTextArea userAgent;
 	private JTextField delayTimeTextField;
+	private JCheckBox htmlChromiumCheckBox;
+	private JCheckBox downResourceChromiumCheckBox;
 
 	/**
 	 * Launch the application.
@@ -173,21 +178,25 @@ public class MainUI extends JFrame {
 		lblUseragent.setHorizontalAlignment(SwingConstants.CENTER);
 		
 		JPanel panel_1 = new JPanel();
+		
+		JPanel panel_2 = new JPanel();
+		panel_2.setBorder(new TitledBorder(new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)), "\u4EE5\u4E0B\u64CD\u4F5C\u542F\u7528 Chromium \u5185\u6838\uFF08\u53EF\u4EE5\u6252JS\u7ED8\u5236\u7684\u9875\u9762\u6BD4\u5982vue\uFF09", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
 		GroupLayout gl_panel_MoreSet = new GroupLayout(panel_MoreSet);
 		gl_panel_MoreSet.setHorizontalGroup(
-			gl_panel_MoreSet.createParallelGroup(Alignment.LEADING)
+			gl_panel_MoreSet.createParallelGroup(Alignment.TRAILING)
 				.addGroup(gl_panel_MoreSet.createSequentialGroup()
 					.addContainerGap()
 					.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.LEADING)
+						.addComponent(panel_2, GroupLayout.DEFAULT_SIZE, 378, Short.MAX_VALUE)
 						.addGroup(gl_panel_MoreSet.createSequentialGroup()
 							.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.TRAILING, false)
 								.addComponent(lblUseragent, Alignment.LEADING, GroupLayout.PREFERRED_SIZE, 124, GroupLayout.PREFERRED_SIZE)
 								.addComponent(lblCookie, GroupLayout.PREFERRED_SIZE, 124, GroupLayout.PREFERRED_SIZE))
 							.addPreferredGap(ComponentPlacement.RELATED)
 							.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.LEADING)
-								.addComponent(scrollPane_1, GroupLayout.DEFAULT_SIZE, 256, Short.MAX_VALUE)
-								.addComponent(scrollPane_2, GroupLayout.DEFAULT_SIZE, 256, Short.MAX_VALUE)))
-						.addComponent(panel_1, GroupLayout.DEFAULT_SIZE, 386, Short.MAX_VALUE))
+								.addComponent(scrollPane_1, GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+								.addComponent(scrollPane_2, GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)))
+						.addComponent(panel_1, GroupLayout.DEFAULT_SIZE, 378, Short.MAX_VALUE))
 					.addContainerGap())
 		);
 		gl_panel_MoreSet.setVerticalGroup(
@@ -195,16 +204,27 @@ public class MainUI extends JFrame {
 				.addGroup(gl_panel_MoreSet.createSequentialGroup()
 					.addContainerGap()
 					.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.LEADING)
-						.addComponent(lblUseragent, GroupLayout.DEFAULT_SIZE, 83, Short.MAX_VALUE)
-						.addComponent(scrollPane_2, GroupLayout.DEFAULT_SIZE, 23, Short.MAX_VALUE))
-					.addGap(12)
-					.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.LEADING, false)
-						.addComponent(lblCookie, GroupLayout.PREFERRED_SIZE, 96, GroupLayout.PREFERRED_SIZE)
-						.addComponent(scrollPane_1, Alignment.TRAILING))
+						.addComponent(lblUseragent, GroupLayout.DEFAULT_SIZE, 68, Short.MAX_VALUE)
+						.addComponent(scrollPane_2, GroupLayout.DEFAULT_SIZE, 68, Short.MAX_VALUE))
+					.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.LEADING)
+						.addGroup(gl_panel_MoreSet.createSequentialGroup()
+							.addGap(12)
+							.addComponent(lblCookie, GroupLayout.PREFERRED_SIZE, 96, GroupLayout.PREFERRED_SIZE))
+						.addGroup(gl_panel_MoreSet.createSequentialGroup()
+							.addPreferredGap(ComponentPlacement.RELATED)
+							.addComponent(scrollPane_1, GroupLayout.PREFERRED_SIZE, 102, GroupLayout.PREFERRED_SIZE)))
 					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(panel_1, GroupLayout.DEFAULT_SIZE, 72, Short.MAX_VALUE)
-					.addGap(86))
+					.addComponent(panel_1, GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+					.addPreferredGap(ComponentPlacement.RELATED)
+					.addComponent(panel_2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+					.addGap(24))
 		);
+		
+		htmlChromiumCheckBox = new JCheckBox("访问html");
+		panel_2.add(htmlChromiumCheckBox);
+		
+		downResourceChromiumCheckBox = new JCheckBox("下载资源文件如图片、js、css");
+		panel_2.add(downResourceChromiumCheckBox);
 		
 		JLabel lblNewLabel_3 = new JLabel("毫秒  ");
 		
@@ -483,5 +503,11 @@ public class MainUI extends JFrame {
 	}
 	public JTextField getDelayTimeTextField() {
 		return delayTimeTextField;
+	}
+	public JCheckBox getHtmlChromiumCheckBox() {
+		return htmlChromiumCheckBox;
+	}
+	public JCheckBox getDownResourceChromiumCheckBox() {
+		return downResourceChromiumCheckBox;
 	}
 }
