@@ -9,7 +9,7 @@ import com.xnx3.SystemUtil;
 import com.xnx3.spider.ui.MainUI;
 import com.xnx3.swing.LogFrame;
 
-/**
+/** 
  * 数据缓存
  * @author 管雷鸣
  */
@@ -79,7 +79,12 @@ public class Global {
 			}
 		}
 		
-		return localTemplatePath+templateDomain+File.separator;
+		String fieldDomainName = templateDomain; //文件名，域名转换来的
+		if(templateDomain.indexOf(":") > -1) {
+			fieldDomainName = templateDomain.replace(":", "_");
+		}
+		
+		return localTemplatePath+fieldDomainName+File.separator;
 	}
 	
 	public static void main(String[] args) {
