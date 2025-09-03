@@ -56,10 +56,19 @@ public class Resource {
 			Global.log("补齐协议。原路径："+url);
 			url = UrlUtil.getProtocols(referrerUrl)+":"+url;
 		}
+		/** 过滤前后的 &quot; 字符  **/
+		if(url.indexOf("&quot;") == 0) {
+			url = url.substring(6, url.length());
+		}
+		if(url.lastIndexOf("&quot;") == (url.length() - 6)) {
+			url = url.substring(0, url.length()-6);
+		}
+		
 		//如果url中包含空格，要将其变为 url 编码
 		if(url.indexOf(" ") > 0){
 			url = url.replaceAll(" ", "%20");
 		}
+		
 		
 		this.netUrl = url;
 		this.originalUrl = url;
@@ -166,7 +175,7 @@ public class Resource {
 			}
 		}
 		if(type == null){
-			System.out.println("未发现什么类型。type:"+type+",--"+originalUrl);
+			Log.info("未发现什么类型。type:"+type+",--"+originalUrl);
 			this.localUrl = Global.getLocalTemplatePath();
 			this.localRelativePath = "/";
 			
