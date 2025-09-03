@@ -280,6 +280,11 @@ public class PageSpider {
 			Element ele = imgEles.get(i);
 			String url = ele.attr("abs:src");
 			if(url.length() > 3){
+				if(url.trim().indexOf("data:image/") > -1){
+					//是 data:image/svg+xml; 这种的，那么就不用下载了
+					continue;
+				}
+				
 				//找到地址了，将其下载
 				Resource res = new Resource(url, this.url, "");
 				if(res.getNetUrl() == null){
