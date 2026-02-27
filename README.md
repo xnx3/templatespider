@@ -48,6 +48,9 @@ http://qiye1.wscso.com/xinwenzixun.html
 
 可以看到，扒取下来的网页算是很规范的模板页。可以直接打开模板页进行浏览查看。
 
+## 扒网站工具 - 打包
+mvn clean package  
+打包后直接运行 templatespider.jar 即可启动
 
 ## 二次开发
 1. 下载Ecipse。不知道如何下载，可参考 https://gitee.com/leimingyun/dashboard/wikis/leimingyun/wm/preview?sort_id=3600899&doc_id=1101390

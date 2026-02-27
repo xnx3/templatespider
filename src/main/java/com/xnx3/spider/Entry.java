@@ -38,12 +38,11 @@ public class Entry {
 //				watermark.setKind(ImageWatermarkKind.SCREEN_CENTER_SCALE);
 //				SubstanceSkin skin = new OfficeBlue2007Skin().withWatermark(watermark);   //初始化有水印的皮肤
 				
-				try{
-					SubstanceLookAndFeel.setSkin(new NebulaSkin());
-//					SubstanceLookAndFeel.setSkin(skin);
-				}catch(Exception e){
-					e.printStackTrace();
-				}
+//				try{
+//					SubstanceLookAndFeel.setSkin(new NebulaSkin());
+//				}catch(Exception e){
+//					e.printStackTrace();
+//				}
 				
 				Global.mainUI.setVisible(true);
 				Global.mainUI.getTextArea_url().setText(Global.TEXTAREA_REMIND);

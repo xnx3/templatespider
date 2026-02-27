@@ -17,6 +17,7 @@ import javax.swing.JTextArea;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 
+import com.xnx3.G;
 import com.xnx3.Log;
 import com.xnx3.SystemUtil;
 import com.xnx3.UrlUtil;
@@ -83,7 +84,7 @@ public class MainUI extends JFrame {
 	 * Create the frame.
 	 */
 	public MainUI() {
-		setTitle("扒网站工具");
+		setTitle("扒网站工具 v"+G.VERSION);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 932, 505);
 		contentPane = new JPanel();
@@ -180,15 +181,15 @@ public class MainUI extends JFrame {
 		JPanel panel_1 = new JPanel();
 		
 		JPanel panel_2 = new JPanel();
-		panel_2.setBorder(new TitledBorder(new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)), "\u4EE5\u4E0B\u64CD\u4F5C\u542F\u7528 Chromium \u5185\u6838\uFF08\u53EF\u4EE5\u6252JS\u7ED8\u5236\u7684\u9875\u9762\u6BD4\u5982vue\uFF09", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panel_2.setBorder(new TitledBorder(new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)), "\uFF08\u6CE8\u610F\uFF0C\u5F53\u524D\u6B64\u9879\u7981\u7528\uFF0C\u522B\u7528\uFF09\u4EE5\u4E0B\u64CD\u4F5C\u542F\u7528 Chromium \u5185\u6838", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
 		GroupLayout gl_panel_MoreSet = new GroupLayout(panel_MoreSet);
 		gl_panel_MoreSet.setHorizontalGroup(
 			gl_panel_MoreSet.createParallelGroup(Alignment.TRAILING)
 				.addGroup(gl_panel_MoreSet.createSequentialGroup()
 					.addContainerGap()
-					.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.LEADING)
-						.addComponent(panel_2, GroupLayout.DEFAULT_SIZE, 378, Short.MAX_VALUE)
-						.addGroup(gl_panel_MoreSet.createSequentialGroup()
+					.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.TRAILING)
+						.addComponent(panel_2, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 378, Short.MAX_VALUE)
+						.addGroup(Alignment.LEADING, gl_panel_MoreSet.createSequentialGroup()
 							.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.TRAILING, false)
 								.addComponent(lblUseragent, Alignment.LEADING, GroupLayout.PREFERRED_SIZE, 124, GroupLayout.PREFERRED_SIZE)
 								.addComponent(lblCookie, GroupLayout.PREFERRED_SIZE, 124, GroupLayout.PREFERRED_SIZE))
@@ -196,7 +197,7 @@ public class MainUI extends JFrame {
 							.addGroup(gl_panel_MoreSet.createParallelGroup(Alignment.LEADING)
 								.addComponent(scrollPane_1, GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
 								.addComponent(scrollPane_2, GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)))
-						.addComponent(panel_1, GroupLayout.DEFAULT_SIZE, 378, Short.MAX_VALUE))
+						.addComponent(panel_1, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 378, Short.MAX_VALUE))
 					.addContainerGap())
 		);
 		gl_panel_MoreSet.setVerticalGroup(
@@ -216,15 +217,37 @@ public class MainUI extends JFrame {
 					.addPreferredGap(ComponentPlacement.RELATED)
 					.addComponent(panel_1, GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
 					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(panel_2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-					.addGap(24))
+					.addComponent(panel_2, GroupLayout.PREFERRED_SIZE, 70, GroupLayout.PREFERRED_SIZE)
+					.addContainerGap())
 		);
 		
 		htmlChromiumCheckBox = new JCheckBox("访问html");
-		panel_2.add(htmlChromiumCheckBox);
 		
 		downResourceChromiumCheckBox = new JCheckBox("下载资源文件如图片、js、css");
-		panel_2.add(downResourceChromiumCheckBox);
+		
+		JLabel lblNewLabel_4 = new JLabel("启用Chromium 内核支持，可以扒JS绘制的页面比如vue");
+		GroupLayout gl_panel_2 = new GroupLayout(panel_2);
+		gl_panel_2.setHorizontalGroup(
+			gl_panel_2.createParallelGroup(Alignment.LEADING)
+				.addGroup(gl_panel_2.createSequentialGroup()
+					.addContainerGap()
+					.addComponent(htmlChromiumCheckBox)
+					.addGap(31)
+					.addComponent(downResourceChromiumCheckBox)
+					.addContainerGap(69, Short.MAX_VALUE))
+				.addComponent(lblNewLabel_4, GroupLayout.DEFAULT_SIZE, 366, Short.MAX_VALUE)
+		);
+		gl_panel_2.setVerticalGroup(
+			gl_panel_2.createParallelGroup(Alignment.LEADING)
+				.addGroup(gl_panel_2.createSequentialGroup()
+					.addGap(5)
+					.addGroup(gl_panel_2.createParallelGroup(Alignment.BASELINE)
+						.addComponent(htmlChromiumCheckBox)
+						.addComponent(downResourceChromiumCheckBox))
+					.addPreferredGap(ComponentPlacement.RELATED, 4, Short.MAX_VALUE)
+					.addComponent(lblNewLabel_4))
+		);
+		panel_2.setLayout(gl_panel_2);
 		
 		JLabel lblNewLabel_3 = new JLabel("毫秒  ");
 		

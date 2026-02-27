@@ -6,7 +6,7 @@
 
     <groupId>cn.zvo</groupId>
     <artifactId>templatespider</artifactId>
-    <version>3.0</version>
+    <version>3.1</version>
     <packaging>jar</packaging>
 
 	<properties>
@@ -127,6 +127,7 @@
     </dependencies>
 
     <build>
+        <finalName>${project.artifactId}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -138,44 +139,25 @@
             </plugin>
             
             
-            <!-- 打包jar文件时，配置manifest文件，加入lib包的jar依赖 -->
+            <!-- 打包fat jar，将所有依赖打入同一个jar -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-jar-plugin</artifactId>
-				<configuration>
-					<classesDirectory>target/classes/</classesDirectory>
-					<archive>
-						<manifest>
-							<!-- 主函数的入口 -->
-							<mainClass>com.xnx3.spider.Entry</mainClass>
-							<!-- 打包时 MANIFEST.MF文件不记录的时间戳版本 -->
-							<useUniqueVersions>false</useUniqueVersions>
-							<addClasspath>true</addClasspath>
-							<classpathPrefix>lib/</classpathPrefix>
-						</manifest>
-						<manifestEntries>
-							<Class-Path>.</Class-Path>
-						</manifestEntries>
-					</archive>
-				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-dependency-plugin</artifactId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.5.1</version>
 				<executions>
 					<execution>
-						<id>copy-dependencies</id>
 						<phase>package</phase>
 						<goals>
-							<goal>copy-dependencies</goal>
+							<goal>shade</goal>
 						</goals>
 						<configuration>
-							<type>jar</type>
-							<includeTypes>jar</includeTypes>
-							<useUniqueVersions>false</useUniqueVersions>
-							<outputDirectory>
-								${project.build.directory}/lib
-							</outputDirectory>
+							<!-- 包含 system scope 的依赖（jl1.0.1.jar） -->
+							<includeSystemScope>true</includeSystemScope>
+							<transformers>
+								<transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+									<mainClass>com.xnx3.spider.Entry</mainClass>
+								</transformer>
+							</transformers>
 						</configuration>
 					</execution>
 				</executions>
